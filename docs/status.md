@@ -3,58 +3,18 @@
 ## Current Status Summary
 
 **Repository Setup**: ✅ Complete
-**Test Count**: 0
-**Coverage**: 0%
-**Feature Parity**: 0% (0/13 user stories completed)
+**Test Count**: 34
+**Coverage**: 78%
+**Feature Parity**: 7.7% (1/13 user stories completed)
 
 ---
 
 ## In Progress
 
-### US 2.2: Backend User Persistence - Database Foundation
-**Priority**: P1-High | **Epic**: E2 (User State & Session Management)
-
-**Current Task**: Setting up database infrastructure and user model
-
-**Implementation Plan (5 steps)**:
-
-1. **Database Setup & Alembic Configuration**
-   - Initialize Alembic for database migrations
-   - Configure database connection and session management
-   - Create base model and database utilities
-
-2. **User Model Implementation**
-   - Create SQLAlchemy User model (id, email, created_at)
-   - Implement email normalization (lowercase storage)
-   - Add proper indexes for performance
-
-3. **Database Service Layer**
-   - Create database service abstraction
-   - Implement user CRUD operations (create, get by email)
-   - Add proper error handling and transaction management
-
-4. **Database Tests**
-   - Write unit tests for User model
-   - Write integration tests for database service
-   - Achieve ≥90% coverage for database layer
-
-5. **Database Migration & Validation**
-   - Generate and test initial migration
-   - Verify database schema in Docker environment
-   - Document database setup process
-
-**Acceptance Criteria**:
-- AC 1: Email stored normalized (lowercase) ✅
-- AC 2: System proceeds with OTP without revealing user status ⏳ (Next phase)
-
----
-
-## Next in Queue
-
 ### US 1.1: Initiate Authentication - OTP Generation & Email Flow
 **Priority**: P0-Critical | **Epic**: E1 (Passcode Authentication Core Flow)
 
-**Dependencies**: US 2.2 (User Model)
+**Dependencies**: US 2.2 (User Model) ✅ Complete
 
 **Tasks**:
 1. Redis cache service implementation
@@ -70,6 +30,8 @@
 - AC 3: OTP generated and sent without revealing user registration status
 
 ---
+
+## Next in Queue
 
 ### US 1.2: Receive & Enter Passcode - OTP Validation
 **Priority**: P0-Critical | **Epic**: E1
@@ -154,5 +116,5 @@ For completed features and historical context, see [docs/complete.md](docs/compl
 
 ---
 
-**Last Updated**: Repository initialization - November 12, 2025
-**Next Review**: After completing US 2.2 (Database Foundation)
+**Last Updated**: November 12, 2025 - Completed US 2.2 (Database Foundation)
+**Next Review**: After completing US 1.1 (OTP Generation & Email Flow)
